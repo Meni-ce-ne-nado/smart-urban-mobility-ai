@@ -1,0 +1,32 @@
+digraph G {
+  layout=neato; splines=line; bgcolor=white; pad=0.3; dpi=160; outputorder=nodesfirst;
+  node [shape=box, style="filled", fixedsize=true, width=22.6, label="", color="#F7F3FB", fillcolor="#F7F3FB"];
+  b1 [pos="8.4,12!", height=1.2]; b3 [pos="8.4,6.8!", height=1.3]; b5 [pos="8.4,2.6!", height=1.6];
+  node [shape=plaintext, style="", fixedsize=false, width=0, height=0, margin=0, fontname="Arial Bold", fontsize=15, fontcolor="#D6336C"];
+  s1 [label="① Користувачі", pos="-2.0,12!"]; s2 [label="② Компоненти", pos="-2.0,9.5!"]; s3 [label="③ Дані", pos="-2.0,6.8!"];
+  s4 [label="④ Компонент ШІ", pos="-2.0,4.6!"]; s5 [label="⑤ Рішення", pos="-2.0,2.6!"]; s6 [label="⑥ Результат", pos="-2.0,0.6!"];
+  node [shape=box, fontname="Arial", fontsize=14, fontcolor=black, margin="0.14,0.08", style="rounded,filled", fillcolor="#FDEBF1", color="#D6336C", penwidth=1.4];
+  u1 [label="Екстрені служби", pos="1,12!"];
+  u3 [label="Пасажири", pos="9.6,12!"]; u4 [label="Диспетчер /\nаналітик", pos="13,12!"]; u5 [label="Міська влада", pos="16.8,12!"];
+  node [style="filled", fillcolor="#EEF6EE", color="#2F8F46"];
+  x1 [label="Сенсори, камери,\nGPS-трекери", pos="1,9.9!"]; x2 [label="Зовнішні сервіси\n(карти, погода, події)", pos="1,8.6!"];
+  node [style="filled", fillcolor="#FFFFFF", color="#5B5BE8"];
+  c1 [label="Ingestion\nGateway", pos="4.6,9.5!"]; c2 [label="Stream & Feature\nPipeline", pos="8,9.5!"];
+  c7 [label="Apps & Operator Console", pos="13,9.5!"];
+  c3 [label="Data & Spatial Store\nграф, історія, обмеження", shape=cylinder, fillcolor="#FFF6E0", color="#B7791F", pos="4.6,6.8!"];
+  dat [label="Дані інциденту (атрибути ПР-2): incident_type, incident_text,\nweather_condition, speed_kmh, flow_veh_per_min, occupancy_pct,\nsegment_id, vehicle_type, GPS", shape=note, fillcolor="#FFF6E0", color="#B7791F", pos="11.2,6.8!"];
+  c4 [label="AI & Mobility Intelligence (прототип v1.1)\nзатримка, впевненість, інтервал, до 3 об'їздів", fillcolor="#5B5BE8", fontcolor=white, penwidth=2, pos="11.2,4.6!"];
+  c5 [label="Decision & Control Engine — правила v1.1\lDP-10: немає даних / невідома подія / впевн. < 0,5 → fallback\lDP-01: ≤ 15 хв → залишити; > 15 хв → об'їзд (трамвай — вкоротити)\lвпевн. < 0,75 або інтервал перетинає 15 хв → перевірка людиною\lDP-02: ETA автоматично лише після затвердження\l", pos="5.2,2.6!"];
+  hum [label="Диспетчер в Operator Console\nзатверджує або змінює рішення", style="filled,bold", penwidth=2.2, pos="13.6,2.6!"];
+  c6 [label="Action & Integration\nOrchestrator", fillcolor="#FFFFFF", color="#5B5BE8", pos="10.2,0.6!"];
+  r1 [label="Водії: маршрут і навігація\nна бортовому планшеті", style="rounded,filled", fillcolor="#FDEBF1", color="#D6336C", pos="14.8,1.15!"];
+  r2 [label="Табло, додатки пасажирів (ETA),\nконтролери світлофорів", fillcolor="#EEF6EE", color="#2F8F46", pos="14.8,0.0!"];
+  log [label="Аудит-лог: рекомендація ШІ,\nвпевненість, рішення людини", shape=cylinder, fillcolor="#FFF6E0", color="#B7791F", pos="4.6,0.6!"];
+  edge [fontname="Arial", fontsize=12, color="#222222", arrowsize=0.8, penwidth=1.2];
+  u1 -> c1 [xlabel="сигнал, GPS"]; x1 -> c1 [xlabel="телеметрія"]; x2 -> c1;
+  c1 -> c2 [xlabel="потоки"]; c2 -> c3 [dir=both]; c2 -> dat [xlabel="ознаки"];
+  u3 -> c7 [dir=both, xlabel="маршрути, ETA"]; u4 -> c7 [dir=both]; c7 -> u5 [xlabel="звіти"];
+  dat -> c4; c3 -> c4 [style=dashed, xlabel="історія"];
+  c4 -> c5 [xlabel="прогноз,\nоб'їзди"]; c5 -> hum [xlabel="картка рішення"];
+  hum -> c6 [xlabel="затверджене рішення"]; hum -> log [style=dashed, xlabel="запис"]; c5 -> log [style=dashed]; c6 -> r1; c6 -> r2;
+}
